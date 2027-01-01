@@ -6325,6 +6325,7 @@ function renderKPI(d){
 }
 
 function renderCategoryCard(d){
+  d = Object.assign({}, d, {categories: CATEGORY_ORDER.slice()}); // slide ini hanya menampilkan enam kategori utama
   let cards = '';
   d.categories.forEach(cat=>{
     const icon = CATEGORY_ICON[cat] || '📦';
@@ -10540,7 +10541,7 @@ function renderStoreSection(d){
   let table;
   let perfSim = '';
   if (!state.raw || d.filteredStores.length===0){
-    const cols0 = ['SAP Code','Store Name','Target','MTD Qty','MTD Value','Est Qty','Est Value','% MTD Rofo','% Est Rofo','Gap Target','Daily Sales'];
+    const cols0 = ['SAP Code','Store Name','Target','MTD Qty','MTD Value','Est Qty','Est Value','YTD','% MTD Rofo','% Est Rofo','MoM','YoY','Gap Target','Daily Sales'];
     table = emptyStateTable(cols0, 'Belum ada data ROFO (0) &ndash; upload master data untuk mengisi otomatis');
   } else {
     // Tabel gaya laporan Excel: Store | bulan sama tahun lalu | bulan lalu | Tgt Rofo | 2 hari terakhir | MTD | Est Rofo | % MTD | % Est | MoM | YoY | Wk.. | Gap Target | Daily Sales
@@ -10562,11 +10563,12 @@ function renderStoreSection(d){
     const remDays = Math.max(0, daysInMonth(lastDate) - Number(lastDate.slice(8,10)));
     const weeks = d.byWeek || [];
     const agg = {}; // per toko: ly, pm, d1, d2, wk[]
-    const A = n => agg[n] || (agg[n] = {ly:0, pm:0, d1:0, d2:0, wk:weeks.map(()=>0)});
+    const A = n => agg[n] || (agg[n] = {ly:0, pm:0, ytd:0, d1:0, d2:0, wk:weeks.map(()=>0)});
     recs.forEach(r=>{
       const mkey = r[0].slice(0,7), a = A(r[1]);
       if (mkey===lyKey) a.ly += r[5];
       else if (mkey===prevKey) a.pm += r[5];
+      if (r[0]>=vY+'-01-01' && r[0]<=viewDate) a.ytd += r[5];
       if (lastDates.length){
         if (lastDates.length>1 && r[0]===lastDates[0]) a.d1 += r[5];
         if (r[0]===lastDates[lastDates.length-1]) a.d2 += r[5];
@@ -10581,7 +10583,7 @@ function renderStoreSection(d){
       const a = A(r.name);
       const ly = Math.round(a.ly), pm = Math.round(a.pm);
       const gapT = target - mtdVal; // Gap Target = Target - MTD (positif = masih kurang)
-      return Object.assign({}, r, {target:target, mtdVal:mtdVal, estVal:estVal, ly:ly, pm:pm,
+      return Object.assign({}, r, {target:target, mtdVal:mtdVal, estVal:estVal, ly:ly, pm:pm, ytd:Math.round(a.ytd),
         d1:Math.round(a.d1), d2:Math.round(a.d2), wk:a.wk.map(Math.round),
         pctMtd: target>0 ? mtdVal/target*100 : null, pctEst: target>0 ? estVal/target*100 : null,
         mom: pm>0 ? (estVal/pm-1)*100 : null, yoy: ly>0 ? (estVal/ly-1)*100 : null,
@@ -10634,13 +10636,15 @@ function renderStoreSection(d){
         +'<td>'+editableNum(r.target, canEditTargets(), 'store', r.code)+'</td>'
         +'<td>'+fmt(r.mtdQty)+'</td><td>'+fmt(r.mtdVal)+'</td>'
         +'<td>'+fmt(r.estQty)+'</td><td>'+fmt(r.estVal)+'</td>'
+        +'<td>'+fmt(r.ytd)+'</td>'
         +pctTd(r.pctMtd, scMtd, r.hasTarget)
         +pctTd(r.pctEst, scEst, r.hasTarget)
+        +'<td>'+trendPctSpan(r.mom)+'</td><td>'+trendPctSpan(r.yoy)+'</td>'
         +'<td>'+(r.hasTarget?gapFmt(r.gapT):'')+'</td>'
         +'<td>'+(r.hasTarget && r.daily!==null?gapFmt(r.daily):'')+'</td>'
       +'</tr>';
       // Toko yang sedang dipilih: tampilkan rincian pencapaian SEMUA KATEGORI tepat di bawah barisnya.
-      if (isSel) rows += '<tr class="store-cat-detail-row"><td colspan="11">'+renderStoreCategoryDetail(d, r.name)+'</td></tr>';
+      if (isSel) rows += '<tr class="store-cat-detail-row"><td colspan="14">'+renderStoreCategoryDetail(d, r.name)+'</td></tr>';
       return rows;
     };
     const spGrp = (state.storePerfSort && state.storePerfSort.col) ? null : racingGroupByArea(rofoRows, r=>r.name);
@@ -10648,10 +10652,10 @@ function renderStoreSection(d){
       spGrp.forEach(g=>{
         const list = g.idx.map(i=>rofoRows[i]);
         const sm = f => list.reduce((a,r)=>a+(f(r)||0),0);
-        const gT = sm(r=>r.target), gM = sm(r=>r.mtdVal), gE = sm(r=>r.estVal), gG = gT-gM;
+        const gT = sm(r=>r.target), gM = sm(r=>r.mtdVal), gE = sm(r=>r.estVal), gG = gT-gM, gP = sm(r=>r.pm), gL = sm(r=>r.ly);
         rows += '<tr class="area-hdr"><td></td><td class="cat-nm" style="text-align:left;">'+racingAreaLabel(g)+'</td>'
-          +'<td>'+(gT>0?fmt(gT):'-')+'</td><td>'+fmt(sm(r=>r.mtdQty))+'</td><td>'+fmt(gM)+'</td><td>'+fmt(sm(r=>r.estQty))+'</td><td>'+fmt(gE)+'</td>'
-          +(gT>0?'<td class="'+pcl(gM/gT*100)+'">'+fmtPct(gM/gT*100)+'</td><td class="'+pcl(gE/gT*100)+'">'+fmtPct(gE/gT*100)+'</td>':'<td>-</td><td>-</td>')+'<td>'+(gT>0?gapFmt(gG):'-')+'</td><td>'+(gT>0 && remDays>0?gapFmt(gG/remDays):'-')+'</td></tr>';
+          +'<td>'+(gT>0?fmt(gT):'-')+'</td><td>'+fmt(sm(r=>r.mtdQty))+'</td><td>'+fmt(gM)+'</td><td>'+fmt(sm(r=>r.estQty))+'</td><td>'+fmt(gE)+'</td><td>'+fmt(sm(r=>r.ytd))+'</td>'
+          +(gT>0?'<td class="'+pcl(gM/gT*100)+'">'+fmtPct(gM/gT*100)+'</td><td class="'+pcl(gE/gT*100)+'">'+fmtPct(gE/gT*100)+'</td>':'<td>-</td><td>-</td>')+'<td>'+trendPctSpan(gP>0?(gE/gP-1)*100:null)+'</td><td>'+trendPctSpan(gL>0?(gE/gL-1)*100:null)+'</td><td>'+(gT>0?gapFmt(gG):'-')+'</td><td>'+(gT>0 && remDays>0?gapFmt(gG/remDays):'-')+'</td></tr>';
         list.forEach(r=>{ rows += spRow(r); });
       });
     } else rofoRows.forEach(r=>{ rows += spRow(r); });
@@ -10668,18 +10672,21 @@ function renderStoreSection(d){
       +'<td'+FT+'>'+(tTarget>0?fmt(tTarget):'')+'</td>'
       +'<td'+FT+'>'+fmt(tMtdQty)+'</td><td'+FT+'>'+fmt(tMtd)+'</td>'
       +'<td'+FT+'>'+fmt(tEstQty)+'</td><td'+FT+'>'+fmt(tEst)+'</td>'
+      +'<td'+FT+'>'+fmt(sum(r=>r.ytd))+'</td>'
       +pctCell(tPctMtd)+pctCell(tPctEst)
+      +'<td>'+trendPctSpan(tMom)+'</td><td>'+trendPctSpan(tYoy)+'</td>'
       +'<td'+FT+'>'+(tTarget>0?gapFmt(tGap):'')+'</td>'
       +'<td'+FT+'>'+(tTarget>0 && remDays>0?gapFmt(tGap/remDays):'')+'</td></tr></tfoot>';
     const head = '<thead><tr>'
       +'<th rowspan="2">SAP CODE</th><th rowspan="2" class="cat-nm">STORE NAME</th><th rowspan="2" style="'+HB+'">TARGET</th>'
       +'<th colspan="2" style="'+HB+'">MTD</th><th colspan="2" style="'+HB+'">EST</th>'
-      +spTh('% MTD ROFO','pctMtd')+spTh('% EST ROFO','pctEst')+spTh('GAP TARGET','gapT')+spTh('DAILY SALES','daily')+'</tr>'
+      +'<th rowspan="2" style="'+HB+'">YTD</th>'
+      +spTh('% MTD ROFO','pctMtd')+spTh('% EST ROFO','pctEst')+'<th rowspan="2" style="'+HB+'">MoM</th><th rowspan="2" style="'+HB+'">YoY</th>'+spTh('GAP TARGET','gapT')+spTh('DAILY SALES','daily')+'</tr>'
       +'<tr><th style="'+HB+'">QTY</th><th style="'+HB+'">VALUE</th><th style="'+HB+'">QTY</th><th style="'+HB+'">VALUE</th></tr></thead>';
     table = '<div class="achv-table-wrap store-perf"><table class="store-perf-tbl" style="font-size:11px;">'
       +head+'<tbody>'+rows+'</tbody>'+foot
     +'</table></div>'
-    +'<div class="empty-note x-note">💡 Klik nama toko untuk fokus seluruh dashboard ke toko itu saja. Klik lagi untuk membatalkan filter. % MTD Rofo = MTD Value &divide; Target; Gap Target = Target &minus; MTD; Daily Sales = Gap Target &divide; sisa hari ('+remDays+' hari). Baris TOTAL = jumlah semua toko yang tampil. Pill % : hijau &ge;100%, kuning 75&ndash;100%, merah &lt;75%. Klik header % MTD ROFO / % EST ROFO / GAP TARGET / DAILY SALES untuk mengurutkan dari terbesar ke terkecil (klik lagi untuk sebaliknya).</div>';
+    +'<div class="empty-note x-note">💡 Klik nama toko untuk fokus seluruh dashboard ke toko itu saja. Klik lagi untuk membatalkan filter. % MTD Rofo = MTD Value &divide; Target; Gap Target = Target &minus; MTD; YTD = value 1 Januari s/d tanggal akhir filter; MoM = EST vs total bulan lalu; YoY = EST vs total bulan yang sama tahun lalu (- = data pembanding tidak ada); Daily Sales = Gap Target &divide; sisa hari ('+remDays+' hari). Baris TOTAL = jumlah semua toko yang tampil. Pill % : hijau &ge;100%, kuning 75&ndash;100%, merah &lt;75%. Klik header % MTD ROFO / % EST ROFO / GAP TARGET / DAILY SALES untuk mengurutkan dari terbesar ke terkecil (klik lagi untuk sebaliknya).</div>';
   }
   return '<div class="card'+(collapsed?' collapsed':'')+'">'
     +sectionTitleWithToggle(key, '🏬 PERFORMANCE STORE', '<button class="btn'+(state.perfSimOn?' active':'')+'" onclick="togglePerfSim()" title="Simulasi Target" aria-label="Simulasi Target">🎯</button>'+(state.locked ? '' : '<button class="btn'+(state.editing?' active':'')+'" onclick="toggleEditing()">'+(state.editing?'✓ Selesai Isi Target':'✎ Isi / Edit Target')+'</button>'))
