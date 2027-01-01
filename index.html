@@ -570,6 +570,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .wk-val{font-weight:800;color:var(--text-strong);white-space:nowrap;}
   .wk-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);margin-top:8px;padding-top:6px;font-size:10.5px;color:var(--muted);}
   .wk-foot b{color:var(--text-strong);font-weight:800;}
+  .wk-row{grid-template-columns:58px minmax(0,1fr) 52px;row-gap:5px;max-height:none;}
+  .wk-row .wk-track{height:22px;}
+  .wk-info{grid-column:1/-1;text-align:center;font-weight:700;color:var(--muted);line-height:1.4;}
+  .wk-up{color:var(--green);}.wk-down{color:var(--red);}
   /* Daily detail: statistik dibuat horizontal (grid) */
   .daily-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;}
   .kv-tile{display:flex;flex-direction:column;gap:1px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 9px;}
@@ -724,6 +728,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .hdr2 .hdr-filters .store-select{color:var(--text-strong);padding:0 12px;appearance:none;-webkit-appearance:none;}
   .hdr2 .hdr-filters label.field-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;}
   .hdr2 .hdr-filters input[type=date]{color:var(--text-strong);padding:0 10px;}
+  /* Layar lebar: semua filter header dalam satu baris */
+  @media (min-width:1100px){
+    .hdr2 .hdr-filters{flex-wrap:nowrap;gap:6px;}
+    .hdr2 .hdr-filters>*{flex:0 0 auto;white-space:nowrap;}
+    .hdr2 .hdr-filters .btn,.hdr2 .hdr-filters .store-select,.hdr2 .hdr-filters input[type=date]{height:34px;font-size:12px;padding:0 8px;}
+    .hdr2 .hdr-filters label.field-label{font-size:12px;gap:4px;}
+    .hdr2 .hdr-filters input[type=date]{width:126px;}
+    .hdr2 .hdr-filters>.data-pill{flex:0 1 auto;min-width:70px;overflow:hidden;display:flex;align-items:center;font-size:12px;}
+    .hdr2 .hdr-filters>.data-pill b{min-width:0;overflow:hidden;text-overflow:ellipsis;margin-left:4px;}
+  }
   @media (max-width:640px){.hdr2 .header-title{font-size:20px;}.hdr2 .hdr-logo{width:34px;height:34px;border-radius:9px;}.hdr2 .header-sub{font-size:12px;}
     .hdr2 .hdr-filters{gap:6px;}.hdr2 .hdr-filters .btn,.hdr2 .hdr-filters .store-select,.hdr2 .hdr-filters input[type=date]{height:34px;font-size:12px;}.hdr2 .hdr-filters label.field-label{font-size:12px;}}
 
@@ -750,7 +764,30 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 .card .brand-grid .brand-card .mini-row .v{text-align:right;margin-left:auto;}
 .card .brand-grid .brand-card .brand-store-btn{align-self:stretch;text-align:center;margin-top:auto;}
 .card .brand-grid .brand-card .details+.brand-store-btn{margin-top:10px;}
+html body .card .cat-fit table.cat-main-tbl thead th{text-transform:none;white-space:nowrap;padding-left:6px;padding-right:6px;}
+html body .card .cat-fit table.cat-main-tbl tbody td{white-space:nowrap;padding-left:6px;padding-right:6px;}
+html body .card .store-perf.sp-fit table.store-perf-tbl>thead>tr>th,html body .card .store-perf.sp-fit table.store-perf-tbl>tbody>tr>td:not([colspan]),html body .card .store-perf.sp-fit table.store-perf-tbl>tfoot>tr>td:not([colspan]){padding-left:3px !important;padding-right:3px !important;}
+html body .card .store-perf.sp-fit table.store-perf-tbl .sp-pill{min-width:0;padding:1px 4px;}
 @media (max-width:760px){.card .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.card .brand-grid .brand-card{padding:8px;}.card .brand-grid .brand-card .details{font-size:10px;}}
+.ser-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+.ser-tile{background:var(--sub);border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:3px;text-align:left;}
+.ser-tile span{font-size:10.5px;color:var(--muted);}
+.ser-tile b{font-size:15px;color:var(--text-strong);overflow-wrap:anywhere;}
+.ser-list{border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:12px;font-variant-numeric:tabular-nums;}
+.ser-row{display:grid;grid-template-columns:minmax(0,1.5fr) 52px minmax(0,1.2fr) minmax(0,1.1fr);gap:8px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;}
+.ser-row>span:first-child{text-align:left;}
+summary.ser-row{cursor:pointer;list-style:none;font-weight:700;color:var(--text-strong);}
+summary.ser-row::-webkit-details-marker{display:none;}
+.ser-name::before{content:'\25B8';display:inline-block;width:14px;color:var(--green);}
+details[open] .ser-name::before{content:'\25BE';}
+.ser-share{display:flex;align-items:center;justify-content:flex-end;gap:6px;}
+.ser-share i{flex:1;height:6px;border-radius:3px;background:var(--border);overflow:hidden;}
+.ser-share b{display:block;height:100%;background:var(--green);}
+.ser-type{background:var(--sub);font-size:11px;color:var(--muted);padding-top:6px;padding-bottom:6px;}
+.ser-type>span:first-child{padding-left:14px;overflow-wrap:anywhere;}
+.ser-head{background:var(--sub);font-size:10.5px;font-weight:800;color:var(--muted);}
+.ser-total{font-weight:800;color:var(--text-strong);border-bottom:0;}
+@media (max-width:520px){.ser-row{grid-template-columns:minmax(0,1fr) 30px 88px 40px;gap:4px;padding:8px 6px;font-size:10px;}.ser-share i{display:none;}.ser-tile b{font-size:13px;}.ser-tile:first-child{grid-column:1/-1;}.ser-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
 </style>
 <style id="pv-hp-theme">
 /* Tema "Handphone" untuk popup rincian Accessories / Repair Contract / Operator (kolom pivot tetap):
@@ -1845,6 +1882,8 @@ let state = {
   rawFull: BAKED_RAW, // data lengkap seluruh area; state.raw = tampilan yang sudah disaring menurut Area terpilih
   selectedArea: '', // '' = Semua Area
   chainMenuOpen: false,
+  selectedBUs: [], // filter BU ([] = semua BU)
+  buMenuOpen: false,
   storeMenuOpen: false, // dropdown multi-pilih Toko di header
   storeMenuQ: '', // kata kunci cari toko di dropdown
   pickedStores: [], // toko yang dipilih lebih dari satu (>=2) di header; 1 toko = state.selectedStore
@@ -2810,6 +2849,7 @@ function handleFileUpload(evt){
       applyExtStock();
       state.selectedArea = '';
       state.selectedChains = [];
+      state.selectedBUs = [];
       state.pickedStores = [];
       state.raw = parsed;
       // Bulan aktif otomatis = bulan terakhir yang ada transaksinya (bulan berjalan). Target &
@@ -3066,6 +3106,7 @@ async function autoLoadMaster(){
     applyExtStock();
     state.selectedArea = '';
     state.selectedChains = [];
+    state.selectedBUs = [];
     state.pickedStores = [];
     state.raw = parsed;
     state.activeMonthKey = parsed.defaultMonthKey;
@@ -3130,6 +3171,7 @@ function resetData(){
   state.rawFull = null;
   state.selectedArea = '';
   state.selectedChains = [];
+  state.selectedBUs = [];
   state.pickedStores = [];
   state.activeMonthKey = null;
   state.dateFrom = todayISO();
@@ -3286,12 +3328,17 @@ function toggleSection(key){
   render();
 }
 function selectDailyDate(dateStr){
-  state.dailySelectedDate = (state.dailySelectedDate===dateStr) ? null : dateStr; // klik lagi tanggal yang sama -> kembali ke default (hari terbesar)
+  state.dailySelectedDate = (!state.dailyShowAll && state.dailySelectedDate===dateStr) ? null : dateStr; // klik lagi tanggal yang sama -> kembali ke default (hari terbesar)
+  state.dailyShowAll = false; // memilih satu tanggal = keluar dari mode Semua Tanggal
   render();
 }
 // Rincian by Store -> by ERO bisa dibuka dari semua kategori; tombol Tabel Pivot hanya untuk Accessories & Repair Contract (Boltech).
 function hasCatPivot(cat){ return ['Accessories','Repair Contract','Operator','Device','CE','Laptop'].indexOf(cat)>=0; }
 function catPivotModeOf(cat){ return cat==='Accessories' ? 'acc' : cat==='Repair Contract' ? 'rc' : 'gen'; }
+function toggleDailyAll(){
+  state.dailyShowAll = !state.dailyShowAll;
+  render();
+}
 function toggleCategoryDetail(cat){
   state.catEroSel = null;
   // Accessories & Repair Contract: tampilan pertama saat diklik = Tabel Pivot (khusus Store, ERO disembunyikan);
@@ -4155,7 +4202,41 @@ function chainOfStore(name){
   _chainCache[k] = r;
   return r;
 }
-function chainFilterOn(){ return !!(state.selectedChains && state.selectedChains.length); }
+function chainFilterOn(){ return !!((state.selectedChains && state.selectedChains.length) || (state.selectedBUs && state.selectedBUs.length)); }
+// ===== Filter BU (dibaca dari nama toko) =====
+const BU_RULES = [
+  {key:'Samsung', re:/SAMSUNG|(^|\s)(SES|SPS)(\s|$)/},
+  {key:'Xiaomi',  re:/XIAOMI|MI[\s-]*STORE/},
+  {key:'Huawei',  re:/HUAWEI/},
+  {key:'Honor',   re:/HONOR/},
+  {key:'OPPO',    re:/OPPO/},
+  {key:'Vivo',    re:/VIVO/}
+];
+function buOfStore(name){
+  const k = String(name==null?'':name).toUpperCase();
+  const m = BU_RULES.find(function(x){ return x.re.test(k); });
+  return m ? m.key : 'Lainnya';
+}
+function buOptions(){
+  const f = state.rawFull; if (!f || !f.stores) return [];
+  const cnt = {};
+  f.stores.forEach(function(s){
+    if (state.selectedArea && tshOfStore(s.site_desc)!==state.selectedArea) return;
+    const b = buOfStore(s.site_desc); cnt[b] = (cnt[b]||0)+1;
+  });
+  return BU_RULES.map(function(x){ return x.key; }).concat('Lainnya').filter(function(k){ return cnt[k]; }).map(function(k){ return {key:k, n:cnt[k]}; });
+}
+function buLabel(){ const b = state.selectedBUs||[]; return !b.length ? 'Semua BU' : (b.length<=2 ? b.join(', ') : b.length+' BU'); }
+function toggleBuMenu(e){ if(e) e.stopPropagation(); state.buMenuOpen = !state.buMenuOpen; render(); }
+document.addEventListener('click', function(e){
+  if (state.buMenuOpen && !e.target.closest('[data-menu="bu"]')){ state.buMenuOpen = false; render(); }
+});
+function toggleBU(k){
+  const cur = (state.selectedBUs||[]).slice(), i = cur.indexOf(k);
+  if (i>-1) cur.splice(i,1); else if (k) cur.push(k);
+  state.selectedBUs = k ? cur : [];
+  applyScope();
+}
 // ===== Filter TOKO multi-pilih (header) =====
 // 0 toko = Semua Toko | 1 toko = state.selectedStore (perilaku lama) | >=2 toko = state.pickedStores (seluruh dashboard disaring ke toko-toko itu)
 function storeSetOn(){ return !!(state.pickedStores && state.pickedStores.length>1); }
@@ -4165,6 +4246,7 @@ function storeScopeList(){ // toko yang tersedia di dropdown: ikut Area & Channe
   return f.stores.filter(function(s){
     if (state.selectedArea && tshOfStore(s.site_desc)!==state.selectedArea) return false;
     if (chains.length && chains.indexOf(chainOfStore(s.site_desc))===-1) return false;
+    if ((state.selectedBUs||[]).length && state.selectedBUs.indexOf(buOfStore(s.site_desc))===-1) return false;
     return true;
   });
 }
@@ -4255,16 +4337,18 @@ function areaView(full, area){
   if (!full) return full;
   const useArea = !!area; // filter atas sekarang per TSH
   const chains = (state.selectedChains||[]).slice().sort();
+  const bus = (state.selectedBUs||[]).slice().sort();
   const picks = storeSetOn() ? state.pickedStores.slice().sort() : [];
-  if (!useArea && !chains.length && !picks.length) return full;
+  if (!useArea && !chains.length && !bus.length && !picks.length) return full;
   let m = _areaViewCache.get(full);
   if (!m){ m = {}; _areaViewCache.set(full, m); }
-  const ck = (useArea?area:'')+'||'+chains.join(',')+'||'+picks.join('\u0001');
+  const ck = (useArea?area:'')+'||'+chains.join(',')+'||'+bus.join(',')+'||'+picks.join('\u0001');
   if (!m[ck]){
     const map = full.areaByStore || {};
     const okStore = function(name){
       if (useArea && tshOfStore(name)!==area) return false;
       if (chains.length && chains.indexOf(chainOfStore(name))===-1) return false;
+      if (bus.length && bus.indexOf(buOfStore(name))===-1) return false;
       if (picks.length && picks.indexOf(name)===-1) return false;
       return true;
     };
@@ -4359,7 +4443,8 @@ function catMetricToggle(){
     +'<button class="slide-download-btn cap-hide" style="width:auto;padding:0 8px;font-size:11px;font-weight:800;'+(q?on:'')+'" onclick="setCatMetric(\'qty\')" title="Tampilkan data by Qty terjual">📦 Qty</button>';
 }
 function setBrandRank(v){ state.brandRank = (state.brandRank===v || (v!=='val' && v!=='qty')) ? '' : v; render(); }
-function toggleBrandStore(key){ state.brandStoreKey = (state.brandStoreKey===key) ? null : key; state.brandStoreSel = null; state.brandStoreSub = 'ero'; render(); }
+function toggleBrandStore(key){ state.brandStoreKey = (state.brandStoreKey===key) ? null : key; state.brandStoreSel = null; state.brandStoreSub = 'ero'; state.brandStoreSeries = false; render(); }
+function toggleBrandStoreSeries(){ state.brandStoreSeries = !state.brandStoreSeries; render(); }
 function openBrandPivot(key){ state.brandPivotKey = key; state.brandStoreKey = null; state.brandStoreSel = null; render(); }
 function closeBrandPivot(){ state.brandPivotKey = null; render(); }
 function backToBrandStore(){ const k = state.brandPivotKey; state.brandPivotKey = null; state.brandStoreKey = k; state.brandStoreSel = null; state.brandStoreSub = 'ero'; render(); }
@@ -4949,7 +5034,21 @@ function render(){
   // tanpa perlu klik tombol "Semua" - dijalankan setelah layout ter-update (requestAnimationFrame).
   requestAnimationFrame(autoFitSalesAchvZoom);
   requestAnimationFrame(fitCatPopupTables);
+  requestAnimationFrame(fitStorePerf);
 }
+// Slide PERFORMANCE STORE: perkecil tabel seperlunya supaya semua kolom terlihat tanpa geser kanan-kiri.
+function fitStorePerf(){
+  document.querySelectorAll('.card .store-perf:not(.stk-age-fit), .card .cat-fit').forEach(function(wrap){
+    const t = wrap.querySelector(':scope > table');
+    if (!t || !wrap.clientWidth) return;
+    wrap.classList.add('sp-fit');
+    t.style.zoom = ''; t.style.width = 'auto';
+    const nat = t.offsetWidth, avail = wrap.clientWidth;
+    t.style.width = '100%';
+    if (nat > avail){ t.style.width = nat+'px'; t.style.zoom = (avail-2)/nat; }
+  });
+}
+window.addEventListener('resize', function(){ requestAnimationFrame(fitStorePerf); });
 // Saat ukuran layar berubah (resize/rotate), hitung ulang auto-fit supaya tetap pas.
 let _salesAchvResizeTimer = null;
 window.addEventListener('resize', function(){
@@ -5041,14 +5140,31 @@ function weeklyChartSVG(byWeek){
   const total=byWeek.reduce((a,w)=>a+w.omzet,0);
   const best=byWeek.reduce((a,w)=>w.omzet>a.omzet?w:a,byWeek[0]);
   const selMon = state.weekSel ? state.weekSel.mon : null;
-  let rows='';
+  // Tanggal data terakhir: minggu yang belum sampai hari Minggu dianggap berjalan dan diestimasi.
+  const lastData = (state.raw && state.raw.date_max) || byWeek[byWeek.length-1].to;
+  const daysBetween = function(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)+1; };
+  let rows='', prevVal=null;
   byWeek.forEach((w,i)=>{
     const isSel = selMon===w.mon;
     const color = isSel ? 'var(--blue)' : (i===byWeek.length-1? 'var(--green)' : 'var(--muted-2)');
-    rows += '<div class="wk-row" style="cursor:pointer;" onclick="selectWeek(\''+w.mon+'\')" title="'+escapeHtml(w.week)+' ('+fmtDMY(w.from)+' - '+fmtDMY(w.to)+'): '+fmt(w.omzet)+' &middot; '+w.trx+' transaksi. Klik untuk memfilter dashboard ke minggu ini'+(isSel?' (klik lagi untuk kembali)':'')+'">'
+    const sunday = addDaysISO(w.mon,6);
+    const running = i===byWeek.length-1 && lastData<sunday && w.to>=lastData;
+    const days = daysBetween(w.from, running ? lastData : w.to);
+    const partial = days>0 && days<7;
+    const value = partial ? w.omzet/days*7 : w.omzet; // minggu berjalan / parsial diestimasi ke 7 hari
+    const chg = prevVal>0 ? (value-prevVal)/prevVal*100 : null;
+    const parts = [];
+    if (chg!==null){
+      const up = value>=prevVal;
+      parts.push('<span class="'+(up?'wk-up':'wk-down')+'">'+(up?'▲ Naik ':'▼ Turun ')+fmt(Math.round(Math.abs(value-prevVal)))+' ('+pf(Math.abs(chg))+'%)</span>');
+    }
+    if (partial) parts.push((running?'Berjalan ':'Parsial ')+days+' hari, estimasi '+fmt(Math.round(value)));
+    prevVal = value;
+    rows += '<div class="wk-row" style="cursor:pointer;" onclick="selectWeek(\''+w.mon+'\')" title="'+escapeHtml(w.week)+' ('+fmtDMY(w.from)+' - '+fmtDMY(w.to)+'): '+fmt(w.omzet)+' &middot; '+w.trx+' transaksi'+'. Klik untuk memfilter dashboard ke minggu ini'+(isSel?' (klik lagi untuk kembali)':'')+'">'
       +'<span class="wk-lbl"'+(isSel?' style="font-weight:800;color:var(--text-strong);"':'')+'>'+escapeHtml(w.week)+'</span>'
       +'<span class="wk-track"><span class="wk-fill" style="width:'+Math.max((w.omzet/max)*100,1.5)+'%;background:'+color+';"></span></span>'
-      +'<span class="wk-val">'+fmtJuta(w.omzet)+'</span></div>';
+      +'<span class="wk-val">'+fmtJuta(w.omzet)+'</span>'
+      +(parts.length?'<span class="wk-info">'+parts.join(' &middot; ')+'</span>':'')+'</div>';
   });
   return '<div class="wk-wrap"><div class="wk-rows">'+rows+'</div>'
     +'<div class="wk-foot"><span>Total <b>'+fmtJuta(total)+'</b></span><span>Terbaik <b>'+escapeHtml(best.week)+'</b> &middot; '+fmtJuta(best.omzet)+'</span></div></div>';
@@ -6087,7 +6203,28 @@ function computeDerived(){
     growth = {cat, brand, hasData: any>0, proj, from:pFrom, to:pTo, label: monthKeyLabel(pFrom.slice(0,7))};
   })();
 
-  return { growth, categories, stores, allStores, leaders, filtered, distinctDays, dim, periodCalDays, totals, byCategory, byGroup, byBrand, byBrandType, brandCards,
+  // YTD & YoY per kategori (dari transaksi Master Data, mengikuti filter toko aktif).
+  const yr = (function(){
+    const out = {cat:{}, ytd:0, priorMonths:{}};
+    const to = state.dateTo || (raw && raw.date_max);
+    if (!to) return out;
+    const y = Number(to.slice(0,4)), prevTo = (y-1)+to.slice(4), single = !isMultiMonthRange();
+    const lyFrom = (y-1)+(state.dateFrom||to).slice(4), lyMonth = prevTo.slice(0,7);
+    const get = c => out.cat[c] || (out.cat[c] = {ytd:0, prev:0, ly:0});
+    allRecords.forEach(r=>{
+      if (state.selectedStore && r[1]!==state.selectedStore) return;
+      if (r[0]>=y+'-01-01' && r[0]<=to){ get(r[2]).ytd += r[5]; out.ytd += r[5]; }
+      else if (r[0]>=(y-1)+'-01-01' && r[0]<=(y-1)+'-12-31'){
+        if (r[0]<=prevTo){ get(r[2]).prev += r[5]; out.priorMonths[r[0].slice(5,7)] = 1; }
+        if (single && (isProjectionMode() ? r[0].slice(0,7)===lyMonth : (r[0]>=lyFrom && r[0]<=prevTo))) get(r[2]).ly += r[5];
+      }
+    });
+    // Growth YTD hanya dihitung bila tahun lalu punya data di semua bulan pembanding.
+    out.fullPrior = Object.keys(out.priorMonths).length===Number(to.slice(5,7));
+    return out;
+  })();
+
+  return { yr, growth, categories, stores, allStores, leaders, filtered, distinctDays, dim, periodCalDays, totals, byCategory, byGroup, byBrand, byBrandType, brandCards,
     byStore, byLeader, byDay, byWeek, mtd, est, avgDay, asp, target, targetFull, achv, mtdPct, deviasi, filteredStores, trend,
     topSales, topStores, salesStoreOptions, salesAchvRows, salesAchvTotals, salesAchvByStore, catAchvByStore, catAchvEroRows, catAchvEroByStore, catAchvTotal, catRecs };
 }
@@ -6208,6 +6345,23 @@ function renderHeader(d){
           })() : '')
         +'</div>'
       +'</div>'
+      +(buOptions().length ?
+        ('<div class="controls" style="margin-top:6px;display:inline-flex;margin-right:14px;vertical-align:top;">'
+          +'<span class="field-label">BU</span>'
+          +'<div class="month-menu-wrap" data-menu="bu">'
+            +'<button class="btn month-btn'+(state.buMenuOpen?' open':'')+'" onclick="toggleBuMenu(event)" aria-haspopup="true" aria-expanded="'+(state.buMenuOpen?'true':'false')+'" title="Pilih BU (bisa lebih dari satu)">'
+              +'<span class="mb-ico">🏷️</span><span class="mb-label">'+escapeHtml(buLabel())+'</span><span class="mb-caret">▾</span></button>'
+            +(state.buMenuOpen ?
+              ('<div class="month-menu-dropdown month-panel chain-panel" onclick="event.stopPropagation()">'
+                +'<div class="mm-title">Pilih BU</div>'
+                +'<button class="chain-opt'+((state.selectedBUs||[]).length?'':' active')+'" onclick="toggleBU(\'\')"><span class="co-box">'+((state.selectedBUs||[]).length?'':'✓')+'</span><span class="co-name">Semua BU</span></button>'
+                +buOptions().map(function(o){
+                  const on = (state.selectedBUs||[]).indexOf(o.key)>-1;
+                  return '<button class="chain-opt'+(on?' active':'')+'" onclick="toggleBU(\''+o.key+'\')"><span class="co-box">'+(on?'✓':'')+'</span><span class="co-name">'+o.key+'</span><span class="co-n">'+o.n+' toko</span></button>';
+                }).join('')
+              +'</div>') : '')
+          +'</div>'
+        +'</div>') : '')
       +((state.rawFull && chainOptions().length>1) ?
         ('<div class="controls" style="margin-top:6px;display:inline-flex;margin-right:14px;vertical-align:top;">'
           +'<span class="field-label">Channel</span>'
@@ -6217,7 +6371,7 @@ function renderHeader(d){
             +(state.chainMenuOpen ?
               ('<div class="month-menu-dropdown month-panel chain-panel" onclick="event.stopPropagation()">'
                 +'<div class="mm-title">Pilih channel</div>'
-                +'<button class="chain-opt'+(chainFilterOn()?'':' active')+'" onclick="toggleChain(\'\')"><span class="co-box">'+(chainFilterOn()?'':'✓')+'</span><span class="co-name">Semua channel</span></button>'
+                +'<button class="chain-opt'+(state.selectedChains.length?'':' active')+'" onclick="toggleChain(\'\')"><span class="co-box">'+(state.selectedChains.length?'':'✓')+'</span><span class="co-name">Semua channel</span></button>'
                 +chainOptions().map(function(o){
                   const on = (state.selectedChains||[]).indexOf(o.key)>-1;
                   return '<button class="chain-opt'+(on?' active':'')+'" onclick="toggleChain(\''+o.key+'\')"><span class="co-box">'+(on?'✓':'')+'</span><span class="co-name">'+escapeHtml(o.key)+'</span><span class="co-n">'+o.n+' toko</span></button>';
@@ -6226,7 +6380,7 @@ function renderHeader(d){
               +'</div>') : '')
           +'</div>'
         +'</div>') : '')
-      +(raw && raw.monthKeysList && raw.monthKeysList.length>1 ?
+      +(raw && raw.monthKeysList && raw.monthKeysList.length ?
         ('<div class="controls" style="margin-top:6px;display:inline-flex;margin-right:14px;vertical-align:top;">'
           +'<span class="field-label">Bulan</span>'
           +'<div class="month-menu-wrap" data-menu="month">'
@@ -6306,11 +6460,13 @@ function renderKPI(d){
     +'<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 6px 10px;">'
       +'<div style="text-align:center;"><div style="font-size:10px;font-weight:800;letter-spacing:1px;color:var(--green);">MoM</div><div style="margin-top:2px;">'+trendPctSpan(d.trend? d.trend.mom : null)+'</div></div>'
       +'<div style="text-align:center;"><div style="font-size:10px;font-weight:800;letter-spacing:1px;color:var(--green);">YoY</div><div style="margin-top:2px;">'+trendPctSpan((state.selectedArea||chainFilterOn()||storeSetOn()||state.selectedStore) ? null : (d.trend? d.trend.yoy : null))+'</div></div>'
+      +'<div style="text-align:center;"><div style="font-size:10px;font-weight:800;letter-spacing:1px;color:var(--green);">YTD</div><div style="margin-top:2px;">'+trendPctSpan((state.selectedArea||chainFilterOn()||storeSetOn()||state.selectedStore) ? null : (d.trend? d.trend.ytd : null))+'</div></div>'
     +'</div>'
-    +((state.selectedArea||chainFilterOn()||storeSetOn()||state.selectedStore)? ((!d.trend || d.trend.mom===null)? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM untuk '+(state.selectedArea?'TSH':(chainFilterOn()?'channel':'toko'))+' terpilih dihitung dari transaksi Master Data (tampil "-" bila bulan lalu tidak ada). YoY hanya tersedia untuk tampilan seluruh area (dari Riwayat Bulanan).</div>' : '') : (state.selectedStore? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY tetap performa keseluruhan cabang (Riwayat Bulanan belum per toko)</div>' : ''))
+    +((state.selectedArea||chainFilterOn()||storeSetOn()||state.selectedStore)? ((!d.trend || d.trend.mom===null)? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM untuk '+(state.selectedArea?'TSH':(chainFilterOn()?'BU/channel':'toko'))+' terpilih dihitung dari transaksi Master Data (tampil "-" bila bulan lalu tidak ada). YoY hanya tersedia untuk tampilan seluruh area (dari Riwayat Bulanan).</div>' : '') : (state.selectedStore? '<div style="font-size:9.5px;color:var(--muted-2);text-align:center;margin:-6px 6px 8px;">MoM/YoY tetap performa keseluruhan cabang (Riwayat Bulanan belum per toko)</div>' : ''))
     +'<div class="kpi-target">Target <span style="display:inline-block;margin-left:4px;">'+editableNum(d.targetFull, canEditTargets(), 'overall', 'overall')+'</span>'+periodNote+'</div>'
     +'<div class="kpi-rows">'
       +'<div class="kv-row"><span class="k">MTD</span><span class="v">'+fmt(d.mtd)+'</span></div>'
+      +'<div class="kv-row"><span class="k" title="Total 1 Januari s/d tanggal akhir filter">YTD</span><span class="v">'+fmt(d.yr.ytd)+'</span></div>'
       +'<div class="kv-row"><span class="k">'+periodCompareLabel()+'</span><span class="v">'+fmt(d.est)+'</span></div>'
       +'<div class="kv-row"><span class="k">Deviasi</span><span class="v" style="color:'+(d.deviasi>=0?'var(--green)':'var(--red)')+';">'+fmt(d.deviasi)+'</span></div>'
       +(function(){ const sisa = Math.max((isProjectionMode()?d.dim:d.periodCalDays)-d.distinctDays,0); if (!(d.target>0) || sisa<=0) return ''; const need = Math.max(d.target-d.mtd,0)/sisa; return '<div class="kv-row kv-need" title="(Target - MTD) / Sisa Hari"><span class="k">Butuh/Hari</span><span class="v">'+fmt(need)+'</span></div>'; })()
@@ -6344,27 +6500,34 @@ function renderCategoryCard(d){
   d.categories.forEach(cat=>{
     const t = getEffectiveTargets().category[cat] || 0;
     const {compareValue} = periodPct(t, d.byCategory[cat].omzet, d);
+    const yc = d.yr.cat[cat] || {ytd:0, prev:0, ly:0};
+    const proj = (isProjectionMode() && d.distinctDays>0) ? d.dim/d.distinctDays : 1;
     rows += '<tr class="cat-row-click'+(state.catDetailKey===cat?' cat-row-active':'')+'" onclick="if(!event.target.closest(\'input,button,[contenteditable]\'))toggleCategoryDetail(\''+escapeHtml(cat).replace(/'/g,'&#39;')+'\')" title="Klik untuk lihat pencapaian by Store &amp; by ERO"><td style="text-align:left;">'+escapeHtml(CATEGORY_LABEL[cat]||cat)+'</td>'
       +'<td style="text-align:center;color:var(--green);font-weight:800;">'+editableNum(t, canEditTargets(), 'category', cat)+'</td>'
       +'<td style="text-align:center;color:var(--text-strong);">'+fmt(d.byCategory[cat].omzet)+'</td>'
       +'<td style="text-align:center;color:var(--text-strong);">'+fmt(compareValue)+'</td>'
       +'<td style="text-align:center;color:var(--text-strong);">'+(d.distinctDays>0 ? fmt(d.byCategory[cat].omzet/d.distinctDays) : '-')+'</td>'
-      +'<td style="text-align:center;white-space:nowrap;">'+trendPctSpan(growthCalc(d, d.byCategory[cat], d.growth&&d.growth.cat[cat]).val)+'</td></tr>';
+      +'<td style="text-align:center;white-space:nowrap;">'+trendPctSpan(growthCalc(d, d.byCategory[cat], d.growth&&d.growth.cat[cat]).val)+'</td>'
+      +'<td style="text-align:center;white-space:nowrap;">'+trendPctSpan(growthPct(d.byCategory[cat].omzet*proj, yc.ly))+'</td>'
+      +'<td style="text-align:center;color:var(--text-strong);">'+fmt(yc.ytd)+'</td>'
+      +'<td style="text-align:center;white-space:nowrap;">'+trendPctSpan(d.yr.fullPrior ? growthPct(yc.ytd, yc.prev) : null)+'</td></tr>';
   });
 
   let groupHtml = '';
   ['device','acc','vas'].forEach(g=>{
-    const t = getEffectiveTargets().category['_group_'+g] || 0;
-    const {pct, hasTarget} = periodPct(t, d.byGroup[g], d);
+    // Gauge ACC = kategori Accessories saja (CE & Laptop tidak dicampur).
+    const tKey = g==='acc' ? 'Accessories' : '_group_'+g;
+    const t = getEffectiveTargets().category[tKey] || 0;
+    const {pct, hasTarget} = periodPct(t, g==='acc' ? ((d.byCategory.Accessories||{}).omzet||0) : d.byGroup[g], d);
     groupHtml += '<div class="group-item">'
       +gaugeSVG(pct, 80)
       +'<div class="g-lbl">'+GROUP_LABEL[g]+'</div>'
       +'<div class="g-val">'+fmtPct(hasTarget?pct:null)+'</div>'
-      +'<div class="g-tgt">Tgt '+editableNum(t, canEditTargets(), 'category', '_group_'+g)+'</div>'
+      +'<div class="g-tgt">Tgt '+editableNum(t, canEditTargets(), 'category', tKey)+'</div>'
     +'</div>';
   });
 
-  let theadHtml = '<tr><th>Kategori</th><th>Target</th><th>MTD</th><th>'+periodCompareLabel()+'</th><th title=\"Rata-rata penjualan per hari = MTD / jumlah hari berjalan\">Daily Sales</th><th title="Pertumbuhan / penurunan dibanding bulan lalu">Growth vs Bln Lalu</th></tr>';
+  let theadHtml = '<tr><th>Kategori</th><th>Target</th><th>MTD</th><th>'+periodCompareLabel()+'</th><th title=\"Rata-rata penjualan per hari = MTD / jumlah hari berjalan\">Daily Sales</th><th title="Pertumbuhan / penurunan dibanding bulan lalu">Growth vs Bln Lalu</th><th title="Dibanding bulan yang sama tahun lalu">YoY</th><th title="Total 1 Januari s/d tanggal akhir filter">YTD</th><th title="YTD dibanding periode yang sama tahun lalu">Growth YTD</th></tr>';
   if (state.catMetric==='qty'){
     // Tampilan by Qty: porsi qty tiap kategori terhadap total qty (target hanya tersedia dalam Value).
     const totQty = d.categories.reduce(function(a,c){ return a+(d.byCategory[c].qty||0); },0);
@@ -6390,7 +6553,7 @@ function renderCategoryCard(d){
     rows += '<tr style="font-weight:800;"><td style="text-align:left;">TOTAL</td><td style="text-align:center;">'+fmt(totQty)+'</td><td style="text-align:center;">'+(totQty>0?fmtPct(100):'-')+'</td><td style="text-align:center;">'+fmt(d.categories.reduce(function(a,c){ return a+(d.byCategory[c].omzet||0); },0))+'</td><td style="text-align:center;white-space:nowrap;">'+trendPctSpan(growthCalc(d, _gTotCur, _gTotPrev).qty)+'</td></tr>';
     theadHtml = '<tr><th>Kategori</th><th>Qty</th><th>Kontribusi Qty</th><th>Value (MTD)</th><th title="Pertumbuhan / penurunan Qty dibanding bulan lalu">Growth Qty vs Bln Lalu</th></tr>';
     const gQty = {device:0, acc:0, vas:0};
-    (d.filtered||[]).forEach(r=>{ const g = GROUP_MAP[r[2]]; if (g) gQty[g] += (r[4]||0); });
+    (d.filtered||[]).forEach(r=>{ const g = GROUP_MAP[r[2]]; if (g && (g!=='acc' || r[2]==='Accessories')) gQty[g] += (r[4]||0); });
     const gTot = gQty.device+gQty.acc+gQty.vas;
     groupHtml = '';
     ['device','acc','vas'].forEach(g=>{
@@ -6406,7 +6569,8 @@ function renderCategoryCard(d){
   const key = 'category';
   const collapsed = !!state.collapsed[key];
   const body = '<div class="cat-grid">'+cards+'</div>'
-    +'<table class="cat-main-tbl"><thead>'+theadHtml+'</thead><tbody>'+rows+'</tbody></table>'
+    +'<div class="cat-fit"><table class="cat-main-tbl"><thead>'+theadHtml+'</thead><tbody>'+rows+'</tbody></table></div>'
+    +growthCaption(d)
     +'<div class="group-row">'+groupHtml+'</div>'
     +renderCategoryDetail(d)+renderCategoryPivot(d)+renderCategoryTop(d)+renderCategoryOperator(d);
   return '<div class="card'+(collapsed?' collapsed':'')+'">'
@@ -8035,6 +8199,22 @@ function renderDailyDetailPanel(byDay, selectedDay, bestDay, avgValue){
     +'</div>'
   +'</div>';
 }
+// Panel total seluruh tanggal pada rentang terpilih (format sama dengan panel harian).
+function renderDailyAllPanel(byDay){
+  const t = byDay.reduce(function(a,x){ a.value+=x.value; a.trx+=x.trx; a.qty+=x.qty; a.devQty+=x.devQty; a.devValue+=x.devValue; return a; }, {value:0,trx:0,qty:0,devQty:0,devValue:0});
+  const asp = t.devQty>0 ? t.devValue/t.devQty : 0;
+  function tile(k, v, green, tip){ return '<div class="kv-tile"><span class="k"'+(tip?' title="'+tip+'"':'')+'>'+k+'</span><span class="v"'+(green?' style="color:var(--green);"':'')+'>'+v+'</span></div>'; }
+  return '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--sub);border:1px solid var(--border);">'
+    +'<div style="font-size:12.5px;font-weight:800;color:var(--text-strong);margin-bottom:6px;">📅 '+formatDateLabelLong(byDay[0].date)+' &ndash; '+formatDateLabelLong(byDay[byDay.length-1].date)+' &nbsp;<span style="color:var(--green);">'+(byDay[0].date.slice(0,7)===byDay[byDay.length-1].date.slice(0,7)?'Total MTD':'Total Periode')+' ('+byDay.length+' hari)</span></div>'
+    +'<div class="daily-stats">'
+      +tile('Value Penjualan', fmt(t.value), true)
+      +tile('Jumlah Transaksi', fmt(t.trx))
+      +tile('Qty Terjual', fmt(t.qty))
+      +tile('ASP Device (Value/Qty)', fmt(asp), false, 'Total Value Device &divide; Total Qty Device')
+      +tile('Rata-rata Harian', fmt(Math.round(t.value/byDay.length)))
+    +'</div>'
+  +'</div>';
+}
 function renderDailyCard(d){
   const key = 'daily';
   const collapsed = !!state.collapsed[key];
@@ -8051,8 +8231,10 @@ function renderDailyCard(d){
     const summary = '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:4px;font-size:11.5px;color:var(--muted);">'
       +'<span>🏆 <b style="color:var(--text-strong);">Penjualan terbesar:</b> '+formatDateLabelLong(bestDay.date)+' &middot; <span style="color:var(--green);font-weight:800;">'+fmt(bestDay.value)+'</span></span>'
       +'<span style="color:var(--muted-2);">&middot; Klik batang / titik pada grafik untuk lihat detail tanggal lain</span>'
+      +'<button class="btn" style="margin-left:auto;padding:3px 10px;font-size:11px;font-weight:800;'+(state.dailyShowAll?'background:var(--green);color:#fff;border-color:var(--green);':'')+'" onclick="toggleDailyAll()">'+(state.dailyShowAll?'✓ ':'Σ ')+(byDay[0].date.slice(0,7)===byDay[byDay.length-1].date.slice(0,7)?'Total MTD':'Total Periode')+'</button>'
     +'</div>';
-    body = summary + dailyChartSVG(byDay, selectedDay.date, bestDay.date) + renderDailyDetailPanel(byDay, selectedDay, bestDay, avgValue)
+    body = summary + dailyChartSVG(byDay, state.dailyShowAll ? null : selectedDay.date, bestDay.date)
+      + (state.dailyShowAll ? renderDailyAllPanel(byDay) : renderDailyDetailPanel(byDay, selectedDay, bestDay, avgValue))
       + '<div class="cmp-data" style="display:none" data-cmp="'+encodeURIComponent(JSON.stringify(byDay.map(function(x){ return {d:x.date,v:x.value,t:x.trx,q:x.qty}; })))+'"></div>';
   }
   return '<div class="card'+(collapsed?' collapsed':'')+'" style="margin-bottom:10px;">'
@@ -8132,6 +8314,7 @@ function renderBrandStorePopup(d){
   if (!bk) return '';
   const brand = d.brandCards.find(b=>b.key===bk);
   if (!brand) return '';
+  if (state.brandStoreSeries) return renderBrandSeriesPopup(d, brand);
   RACING_DYN_LABELS['b_'+normalizeBrandKey(bk)] = brand.label;
   const tg = getEffectiveTargets();
   const ratio = tg.overall>0 ? (tg.brand[bk]||0)/tg.overall : 0;
@@ -8302,6 +8485,7 @@ function renderBrandStorePopup(d){
     +'<h4>🏬 BY STORE</h4>'
     +'<div class="pv-ctl">'
       +(state.locked ? '' : '<button class="pv-btn'+(state.editing?' on':'')+'" onclick="toggleEditing()">'+(state.editing?'✓ Selesai Isi Target':'✎ Isi / Edit Target per Toko')+'</button>')
+      +'<button class="pv-btn'+'" onclick="toggleBrandStoreSeries()">📱 by Type Series</button>'
     +'</div>'
     +'<div class="achv-table-wrap"><table>'+head+'<tbody>'+body+'</tbody>'+foot+'</table></div>'
     +'<div class="cat-hint x-note" style="margin-top:6px;">\uD83D\uDC46 Klik nama toko untuk melihat penjualan by ERO &amp; barang terjual by Tipe di toko tersebut.</div>'
@@ -10397,6 +10581,87 @@ function renderBrandVasPopup(d){
     +titleBar()+ctl+info+main+note+'</div></div>';
 }
 
+// ===== PENCAPAIAN BY BRAND: by Type Series (Samsung, Xiaomi, Huawei) - dibaca dari nama barang =====
+// Urutan aturan penting: yang paling khusus diperiksa lebih dulu.
+const BRAND_SERIES = [
+  {label:'Samsung', brands:['SAMSUNG'], rules:[
+    ['Tablet', /\bTAB\b|GALAXY\s*TAB/],
+    ['Z Series', /Z\s*-?\s*(FLIP|FOLD|TRIFOLD)/],
+    ['S Series', /\bS\d{2}(?!\d)/],
+    ['A Series', /\bA\d{2}(?!\d)/],
+    ['M Series', /\bM\d{2}(?!\d)/]
+  ]},
+  {label:'Xiaomi', brands:['XIAOMI','REDMI','POCO'], rules:[
+    ['Tablet', /\bPAD\b/],
+    ['POCO', /POCO/],
+    ['Redmi Note Series', /(REDMI\s*)?\bNOTE\s*\d/],
+    ['Redmi Series', /REDMI/],
+    ['Xiaomi T Series', /\b\d{2}\s*T\b/],
+    ['Xiaomi Number Series', /(XIAOMI|XMI|\bMI)\s*\d{2}(?!\d)|\bMIX\b/]
+  ]},
+  {label:'Huawei', brands:['HUAWEI'], rules:[
+    ['MatePad (Tablet)', /MATE\s*PAD/],
+    ['MateBook', /MATE\s*BOOK/],
+    ['Pura Series', /\bPURA\b/],
+    ['Mate Series', /\bMATE\b/],
+    ['Nova Series', /\bNOVA\b/],
+    ['Y Series', /\bY\d/]
+  ]},
+  {label:'Honor', brands:['HONOR'], rules:[
+    ['Tablet', /\bPAD\b/],
+    ['Magic Series', /\bMAGIC/],
+    ['X Series', /\bX\d/],
+    ['Play Series', /\bPLAY\b/],
+    ['Number Series', /\bHONOR\s*\d{2,3}(?!\d)/]
+  ]}
+];
+function seriesOfName(group, name){
+  const n = String(name==null?'':name).toUpperCase();
+  const hit = group.rules.find(function(x){ return x[1].test(n); });
+  return hit ? hit[0] : 'Lainnya';
+}
+// Popup "by Type Series" satu brand: ringkasan + daftar series (urut value), klik series untuk lihat tipenya.
+function renderBrandSeriesPopup(d, brand){
+  const key = normalizeBrandKey(brand.key);
+  const group = BRAND_SERIES.find(function(g){ return g.brands.indexOf(key)!==-1; });
+  const hasName = !!(state.raw && state.raw.hasItemNameColumn);
+  const map = {}; let tq = 0, tv = 0;
+  if (group && hasName) (d.filtered||[]).forEach(function(r){
+    if (r[2]!=='Device' || group.brands.indexOf(normalizeBrandKey(r[3]))===-1) return;
+    const s = seriesOfName(group, r[7]);
+    const o = map[s] || (map[s] = {name:s, qty:0, omzet:0, types:{}});
+    const n = String(r[7]||'').trim() || 'Tanpa Nama Tipe';
+    const t = o.types[n] || (o.types[n] = {qty:0, omzet:0});
+    o.qty += r[4]; o.omzet += r[5]; t.qty += r[4]; t.omzet += r[5];
+    tq += r[4]; tv += r[5];
+  });
+  const list = Object.values(map).sort(function(a,b){ return (a.name==='Lainnya')-(b.name==='Lainnya') || b.omzet-a.omzet; });
+  const share = function(v){ return tv>0 ? v/tv*100 : 0; };
+  const rows = list.map(function(o){
+    const types = Object.keys(o.types).sort(function(a,b){ return o.types[b].omzet-o.types[a].omzet; }).map(function(n){
+      return '<div class="ser-row ser-type"><span>'+escapeHtml(n)+'</span><span>'+fmt(o.types[n].qty)+'</span><span>'+fmt(o.types[n].omzet)+'</span><span></span></div>';
+    }).join('');
+    const p = share(o.omzet);
+    return '<details><summary class="ser-row"><span class="ser-name">'+o.name+'</span><span>'+fmt(o.qty)+'</span><span>'+fmt(o.omzet)+'</span>'
+      +'<span class="ser-share"><i><b style="width:'+Math.max(0,Math.min(100,p))+'%"></b></i>'+fmtPct(p)+'</span></summary>'+types+'</details>';
+  }).join('');
+  const top = list.find(function(o){ return o.name!=='Lainnya'; });
+  const tile = function(k,v){ return '<div class="ser-tile"><span>'+k+'</span><b>'+v+'</b></div>'; };
+  const body = !hasName ? '<div class="cat-hint">Rincian by Type Series butuh kolom nama barang (item_name) di Master Data.</div>'
+    : !list.length ? '<div class="cat-hint">Belum ada penjualan Device brand ini pada rentang tanggal terpilih.</div>'
+    : '<div class="ser-tiles">'+tile('Total Value', fmt(tv))+tile('Total Qty', fmt(tq))+tile('Series Teratas', top?top.name:'-')+'</div>'
+      +'<div class="ser-list"><div class="ser-row ser-head"><span>SERIES</span><span>QTY</span><span>VALUE</span><span title="Kontribusi">%</span></div>'+rows
+      +'<div class="ser-row ser-total"><span>TOTAL</span><span>'+fmt(tq)+'</span><span>'+fmt(tv)+'</span><span>'+(tv>0?fmtPct(100):'-')+'</span></div></div>'
+      +'<div class="cat-hint x-note" style="margin-top:8px;">👆 Klik nama series untuk melihat tipe yang terjual.</div>';
+  return '<div class="cat-overlay" onclick="if(event.target===this)toggleBrandStoreSeries()">'
+    +'<div class="cat-detail" style="max-width:min(760px,96vw);">'
+    +'<div class="cat-detail-title"><span>'+escapeHtml(brand.label)+' &ndash; by Type Series</span><span style="display:flex;gap:6px;align-items:center;">'
+    +'<span class="x cap-hide" style="border:1px solid var(--border);" onclick="captureCatPopup()" title="Simpan sebagai gambar">📸</span>'
+    +'<span class="x cap-hide" style="border:1px solid var(--border);" onclick="toggleBrandStoreSeries()" title="Kembali ke by Store">⬅ by Store</span>'
+    +'<span class="x cap-hide" onclick="toggleBrandStore(null)" title="Tutup">✕</span></span></div>'
+    +body+'</div></div>';
+}
+
 function renderBrandRow(d){
   const hasItemNameColumn = !!(state.raw && state.raw.hasItemNameColumn);
   let cards = '';
@@ -10803,7 +11068,14 @@ function slideFileName(card, index){
    Sekarang: (1) tunggu font siap, (2) tabel ERO digambar pada ukuran 100% (font normal) dgn lebar alami tabel -> hasil
    SAMA di HP maupun laptop, (3) kolom sticky dimatikan (html2canvas salah menggambarnya), (4) teks pakai geometricPrecision +
    letterRendering supaya tidak saling tumpang, (5) skala piksel mengikuti kerapatan layar (capImgScale). */
+// Simpan gambar memakai ukuran asli (tanpa zoom auto-fit), lalu tampilan dikembalikan.
 function capCardCanvas(card){
+  const fitted = card.querySelectorAll('.store-perf.sp-fit, .cat-fit.sp-fit');
+  if (!fitted.length) return capCardCanvasRaw(card);
+  fitted.forEach(function(w){ w.classList.remove('sp-fit'); const t = w.querySelector(':scope > table'); t.style.zoom = ''; t.style.width = '100%'; });
+  return capCardCanvasRaw(card).finally(fitStorePerf);
+}
+function capCardCanvasRaw(card){
   const wraps = card.querySelectorAll('.salesAchvTableWrap');
   const z = (state.salesAchvZoom||100)/100, k = wraps.length ? 1/z : 1;
   let W = card.offsetWidth, H = card.offsetHeight;
@@ -11877,7 +12149,7 @@ function payRows(rgAlt){
   const P = payPrep(); if (!P) return [];
   const f = state.rawFull, c2n = payCodeNames(), scope = payScopeSet();
   const rg = rgAlt || payRange(), from = rg.from, to = rg.to;
-  const sig = [P.R.rows.length, from, to, payS.noOther?1:0, (payS.stores||[]).join(','), state.selectedArea, (state.selectedChains||[]).join(','), state.selectedStore, storeSetOn()?state.pickedStores.join(','):'', f?(f.stores||[]).length:0].join('|');
+  const sig = [P.R.rows.length, from, to, payS.noOther?1:0, (payS.stores||[]).join(','), state.selectedArea, (state.selectedChains||[]).join(','), (state.selectedBUs||[]).join(','), state.selectedStore, storeSetOn()?state.pickedStores.join(','):'', f?(f.stores||[]).length:0].join('|');
   if (!rgAlt && payS.memo && payS.memo.R===P.R && payS.memo.sig===sig) return payS.memo.rows;
   const out = [];
   P.R.rows.forEach(function(r){
@@ -12569,7 +12841,8 @@ function renderPaymentCard(d){
   const dt = function(k, v){ return '<input class="stk-in" type="date" value="'+(v||'')+'" min="'+P.min+'" max="'+P.max+'" onchange="paySet(\''+k+'\',this.value)">'; };
   const scopeBits = [];
   if (state.selectedArea) scopeBits.push('TSH '+state.selectedArea);
-  if (chainFilterOn()) scopeBits.push('Channel '+state.selectedChains.join(', '));
+  if (state.selectedChains.length) scopeBits.push('Channel '+state.selectedChains.join(', '));
+  if ((state.selectedBUs||[]).length) scopeBits.push('BU '+state.selectedBUs.join(', '));
   if (storeSetOn()) scopeBits.push(state.pickedStores.length+' toko dipilih');
   if (state.selectedStore) scopeBits.push(state.selectedStore);
   const scopeTxt = scopeBits.join(' · ');
@@ -12590,5 +12863,9 @@ function renderPaymentCard(d){
 
 render();
 </script>
+<style id="header-kategori-normal">
+/* PENCAPAIAN BY KATEGORI: judul kolom huruf biasa (bukan kapital semua), seperti gambar acuan */
+html:root body:not(#_):not(#__):not(#___):not(#____) .card .cat-fit > table.cat-main-tbl > thead > tr > th{text-transform:none !important;}
+</style>
 </body>
 </html>
