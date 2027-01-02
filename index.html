@@ -2663,12 +2663,15 @@ function parseWorkbook(wb, fileName){
     yearsByMonth[m][y] = (yearsByMonth[m][y]||0)+1;
   });
   const fallbackYear = Number(records[records.length-1][0].slice(0,4)) || new Date().getFullYear();
-  function yearForMonth(m){
-    const byYear = yearsByMonth[m];
-    if (!byYear) return fallbackYear;
-    let best=null, bestCount=-1;
-    Object.keys(byYear).forEach(y=>{ if (byYear[y]>bestCount){ best=Number(y); bestCount=byYear[y]; } });
-    return best || fallbackYear;
+  // Sheet Target bulanan = periode yang SEDANG berjalan: dipasangkan ke tahun terbaru dalam jendela 12 bulan
+  // sampai 1 bulan setelah data terakhir (mis. data terakhir Jan 2027: "Target Januari" = 2027, "Target Desember" = 2026).
+  // Tahun yang ditulis di nama sheet (mis. "Target Januari 2027") tetap diutamakan.
+  const lastDate = records.reduce(function(a,r){ return r[0]>a ? r[0] : a; }, '');
+  const lastIdx = Number(lastDate.slice(0,4))*12 + Number(lastDate.slice(5,7)) - 1;
+  function yearForMonth(m, sheetName){
+    const inName = String(sheetName).match(/20\d\d/);
+    if (inName) return Number(inName[0]);
+    return Math.floor((lastIdx + 1 - (m-1)) / 12);
   }
 
   const targetsByMonthResult = {}; // 'YYYY-MM' -> {targets, leaderByStore, groupTotals}
@@ -2683,7 +2686,7 @@ function parseWorkbook(wb, fileName){
     parsedSheet.brandOverrides.forEach((label, key)=>{ brandCardMap.set(key, {key, label}); });
     const monthNum = extractMonthNumFromSheetName(sn);
     if (monthNum){
-      const key = yearForMonth(monthNum)+'-'+String(monthNum).padStart(2,'0');
+      const key = yearForMonth(monthNum, sn)+'-'+String(monthNum).padStart(2,'0');
       targetsByMonthResult[key] = parsedSheet;
     } else if (!defaultTargetResult){
       defaultTargetResult = parsedSheet;
